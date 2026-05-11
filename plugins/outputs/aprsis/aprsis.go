@@ -15,12 +15,12 @@ import (
 )
 
 const (
-	defaultServer        = "rotate.aprs2.net:14580"
-	defaultSymbolTable   = "/"
-	defaultSymbolCode    = ">"
-	defaultDeviceField   = "device"
-	defaultConnectTimout = 10 * time.Second
-	toCall               = "APTG01"
+	defaultServer         = "rotate.aprs2.net:14580"
+	defaultSymbolTable    = "/"
+	defaultSymbolCode     = ">"
+	defaultDeviceField    = "device"
+	defaultConnectTimeout = 10 * time.Second
+	toCall                = "APTG01"
 )
 
 func init() {
@@ -365,7 +365,7 @@ func (a *APRSIS) writePacketLocked(packet string) error {
 	if err := a.ensureConnectedLocked(); err != nil {
 		return err
 	}
-	if err := a.conn.SetDeadline(time.Now().Add(defaultConnectTimout)); err != nil {
+	if err := a.conn.SetDeadline(time.Now().Add(defaultConnectTimeout)); err != nil {
 		return err
 	}
 	if _, err := a.writer.WriteString(packet + "\r\n"); err != nil {
@@ -379,12 +379,12 @@ func (a *APRSIS) ensureConnectedLocked() error {
 		return nil
 	}
 
-	conn, err := net.DialTimeout("tcp", a.Server, defaultConnectTimout)
+	conn, err := net.DialTimeout("tcp", a.Server, defaultConnectTimeout)
 	if err != nil {
 		return err
 	}
 	writer := bufio.NewWriter(conn)
-	if err := conn.SetDeadline(time.Now().Add(defaultConnectTimout)); err != nil {
+	if err := conn.SetDeadline(time.Now().Add(defaultConnectTimeout)); err != nil {
 		_ = conn.Close()
 		return err
 	}
