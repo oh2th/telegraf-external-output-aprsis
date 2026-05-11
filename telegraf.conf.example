@@ -1,0 +1,4 @@
+[[outputs.execd]]
+  command = ["/usr/local/bin/telegraf-external-output-aprsis", "-config", "/etc/telegraf/aprsis-plugin.conf"]
+  signal = "none"
+  restart_delay = "10s"
